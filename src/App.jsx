@@ -1,35 +1,39 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import "./css/style.css"
+import { useState } from "react"
 
-function App() {
-  const [count, setCount] = useState(0)
 
-  return (
+
+export default function App(){
+  
+  const colors=JSON.parse(localStorage.getItem("color"))
+  const [r,setR]=useState(colors && colors.r?colors.r:0);
+  const [g,setG]=useState(colors && colors.g?colors.r:0);
+  const [b,setB]=useState(colors && colors.b?colors.r:0);
+
+  const save=()=>{
+    console.log("Saved")
+
+    localStorage.setItem("color",JSON.stringify({r,g,b}));
+  }
+  return(
     <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
+    <div className="container">
+      <h1>Color Mixer</h1>
+      <div className="color-box" style={{ background: 'rgb('+r+','+g+','+b+')' }}>
       </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
+      <label htmlFor="">Red</label>
+      < input type="range" min={0} max={255} value={r} onChange={(e)=>setR(e.target.value)}/>
+      <br />
+      <label htmlFor="">Green</label>
+      < input type="range" min={0} max={255} value={g} onChange={(e)=>setG(e.target.value)}/>
+      <br />
+      <label htmlFor="">Blue</label>
+      < input type="range" min={0} max={255} value={b} onChange={(e)=>setB(e.target.value)}/>
+      <br />
+
+      <button onClick={save}>Save Combination</button>
+   
+    </div>
     </>
   )
 }
-
-export default App
